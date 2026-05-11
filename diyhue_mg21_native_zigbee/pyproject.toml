@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diyhue-native-zigbee"
+version = "0.2.0"
+description = "Native Zigbee backend package for diyHue with bellows, zstack, and experimental deconz support"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+authors = [{ name = "OpenAI" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.0.2",
+  "pytest-asyncio==1.2.0",
+  "ruff==0.12.12",
+  "mypy==1.18.2",
+]
+bellows = [
+  "bellows>=0.49.0,<0.50",
+  "zigpy>=1.2.2,<1.3",
+]
+zstack = [
+  "zigpy-znp>=0.13.0",
+  "zigpy>=1.2.2,<1.3",
+]
+deconz = [
+  "zigpy-deconz>=0.24.0",
+  "zigpy>=1.2.2,<1.3",
+]
+mg21 = [
+  "bellows>=0.49.0,<0.50",
+  "zigpy>=1.2.2,<1.3",
+]
+all = [
+  "bellows>=0.49.0,<0.50",
+  "zigpy-znp>=0.13.0",
+  "zigpy-deconz>=0.24.0",
+  "zigpy>=1.2.2,<1.3",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["src/diyhue_native_zigbee/tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true
